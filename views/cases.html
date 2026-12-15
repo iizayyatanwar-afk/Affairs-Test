@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>القضايا</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="cases">
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">القضايا</div>
+          <h1>القضايا المرفوعة ضدك وحالتها.</h1>
+        </div>
+      </div>
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="card-icon" data-icon="gavel"></span> كل القضايا</div></div>
+        <div class="card-body flush" id="casesBox"><div class="skeleton" style="height:120px;margin:10px"></div></div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/panel.js"></script>
+  <script>
+    (async function () {
+      if (!await initApp()) return;
+      fillIcons();
+      try {
+        const { cases } = await api('/api/cases');
+        $('#casesBox').innerHTML = cases.length ? cases.map(caseItem).join('') : emptyState('gavel', 'لا توجد قضايا مرفوعة ضدك حالياً.');
+        $$('[data-case]').forEach(el => el.addEventListener('click', () => openCaseModal(cases.find(c => c.id === el.dataset.case))));
+      } catch (e) { toast(e.message, 'error'); }
+    })();
+  </script>
+</body>
+</html>

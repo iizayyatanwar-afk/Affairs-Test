@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المتصدرين</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="leaderboard">
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">المتصدرين</div>
+          <h1>أكثر الأعضاء نشاطاً ونقاطاً.</h1>
+        </div>
+      </div>
+      <div class="podium" id="podium"></div>
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="card-icon" data-icon="trophy"></span> الترتيب العام</div></div>
+        <div class="table-wrap" id="tableBox"><div class="skeleton" style="height:160px;margin:10px"></div></div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/panel.js"></script>
+  <script>
+    (async function () {
+      if (!await initApp()) return;
+      fillIcons();
+      const { leaderboard, me } = await api('/api/leaderboard');
+
+      const top = leaderboard.slice(0, 3);
+      // ترتيب المنصة: الثاني - الأول - الثالث
+      const order = [top[1], top[0], top[2]];
+      $('#podium').innerHTML = top.length ? order.map((u, i) => !u ? '<div></div>' : `
+        <div class="podium-item ${i === 1 ? 'first' : ''}">
+          <div class="podium-rank">${i === 1 ? 1 : i === 0 ? 2 : 3}</div>
+          ${avatarHtml(u)}
+          <div class="podium-name">${esc(u.displayName)}</div>
+          <div class="podium-points">${u.points} نقطة · ${esc(u.rank)}</div>
+        </div>`).join('') : '';
+
+      $('#tableBox').innerHTML = leaderboard.length ? `
+        <table class="table">
+          <thead><tr><th>#</th><th>العضو</th><th>الرتبة</th><th>النقاط</th></tr></thead>
+          <tbody>${leaderboard.map((u, i) => `
+            <tr class="${u.id === me ? 'me' : ''}">
+              <td><span class="rank-num">${i + 1}</span></td>
+              <td><div class="user-cell">${avatarHtml(u)}<div><div>${esc(u.displayName)}</div><div class="muted" style="font-size:12px">@${esc(u.username)}</div></div></div></td>
+              <td>${esc(u.rank)}</td>
+              <td><strong class="accent">${u.points}</strong></td>
+            </tr>`).join('')}</tbody>
+        </table>` : emptyState('trophy', 'لا يوجد أعضاء بعد.');
+    })();
+  </script>
+</body>
+</html>

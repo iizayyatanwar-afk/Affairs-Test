@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البث المباشر</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="live">
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">البث المباشر</div>
+          <h1>تابع البثوث المباشرة لأفراد الشرطة.</h1>
+        </div>
+      </div>
+      <div class="streams-grid" id="streamsBox"><div class="skeleton" style="height:260px"></div></div>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/panel.js"></script>
+  <script>
+    (async function () {
+      if (!await initApp()) return;
+      fillIcons();
+      const { streams } = await api('/api/streams');
+      const box = $('#streamsBox');
+
+      // يدعم: twitch / youtube / kick  (تعدّل القائمة من data/db.json -> streams)
+      const embed = s => {
+        const ch = encodeURIComponent(s.channel);
+        if (s.platform === 'twitch') return `https://player.twitch.tv/?channel=${ch}&parent=${location.hostname}&muted=true`;
+        if (s.platform === 'youtube') return `https://www.youtube.com/embed/live_stream?channel=${ch}&mute=1`;
+        if (s.platform === 'kick') return `https://player.kick.com/${ch}?muted=true`;
+        return s.url || '';
+      };
+      const link = s => s.platform === 'twitch' ? `https://twitch.tv/${s.channel}`
+        : s.platform === 'kick' ? `https://kick.com/${s.channel}`
+        : s.platform === 'youtube' ? `https://youtube.com/channel/${s.channel}` : (s.url || '#');
+
+      if (!streams.length) {
+        box.style.display = 'block';
+        box.innerHTML = `<div class="card">${emptyState('radio', 'لا يوجد بث مباشر حالياً.')}</div>`;
+        return;
+      }
+      box.innerHTML = streams.map(s => `
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">${icon('radio')}</span> ${esc(s.name)}</div>
+            <span class="live-dot">${esc(s.platform.toUpperCase())}</span>
+          </div>
+          <div class="card-body">
+            <div class="stream-frame"><iframe src="${esc(embed(s))}" allowfullscreen loading="lazy" allow="autoplay; fullscreen"></iframe></div>
+            <a class="card-link" style="margin-top:10px" href="${esc(link(s))}" target="_blank" rel="noopener">فتح في المنصة ${icon('arrowLeft')}</a>
+          </div>
+        </section>`).join('');
+    })();
+  </script>
+</body>
+</html>

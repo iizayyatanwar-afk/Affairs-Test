@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">لوحة التحكم</div>
+          <h1 id="welcome">تذاكرك ونماذجك وقضاياك في لمحة واحدة.</h1>
+        </div>
+      </div>
+
+      <div class="stack">
+        <!-- النماذج المتاحة -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon" data-icon="clipboard"></span> النماذج المتاحة</div>
+            <a href="/forms" class="card-link">تصفح الكل <i data-icon="arrowLeft"></i></a>
+          </div>
+          <div class="card-body flush" id="formsBox"><div class="skeleton" style="height:120px;margin:10px"></div></div>
+        </section>
+
+        <div class="grid-2">
+          <!-- أحدث التذاكر -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-icon" data-icon="ticket"></span> أحدث التذاكر</div>
+              <a href="/tickets" class="card-link">عرض الكل <i data-icon="arrowLeft"></i></a>
+            </div>
+            <div class="card-body flush" id="ticketsBox"><div class="skeleton" style="height:150px;margin:10px"></div></div>
+          </section>
+
+          <!-- التقويم -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-icon" data-icon="calendar"></span> التقويم</div>
+              <div class="cal-nav">
+                <button class="icon-btn" id="calPrev" title="السابق" data-icon="chevronRight"></button>
+                <button class="icon-btn" id="calNext" title="التالي" data-icon="chevronLeft"></button>
+              </div>
+            </div>
+            <div class="card-body" id="calendarBox"></div>
+          </section>
+
+          <!-- أحدث النماذج (تقديماتي) -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-icon" data-icon="file"></span> أحدث النماذج</div>
+              <a href="/forms" class="card-link">عرض الكل <i data-icon="arrowLeft"></i></a>
+            </div>
+            <div class="card-body flush" id="subsBox"><div class="skeleton" style="height:150px;margin:10px"></div></div>
+          </section>
+
+          <!-- القضايا -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-icon" data-icon="gavel"></span> أحدث القضايا المرفوعة ضدك</div>
+              <a href="/cases" class="card-link">عرض الكل <i data-icon="arrowLeft"></i></a>
+            </div>
+            <div class="card-body flush" id="casesBox"><div class="skeleton" style="height:150px;margin:10px"></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/panel.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+</body>
+</html>

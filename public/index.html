@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شرطة البلدة الغامضة | الموقع الرسمي</title>
+  <meta name="description" content="الموقع الرسمي لشرطة البلدة الغامضة">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-badge"><span class="dot"></span> <span id="heroBadge">مرحباً بك في الموقع الرسمي، سجّل دخولك للوصول إلى خدمات الشرطة</span></div>
+          <h1><span class="t-title">شرطة</span> <span class="t-highlight">البلدة الغامضة</span></h1>
+          <p class="lead" id="heroSubtitle">الموقع الرسمي لشرطة البلدة الغامضة</p>
+          <div class="hero-actions" id="heroActions"></div>
+        </div>
+      </div>
+      <a href="#news" class="scroll-hint" aria-label="انزل للأسفل"></a>
+    </section>
+
+    <!-- ============ آخر الأخبار ============ -->
+    <section class="section section-grid" id="news">
+      <div class="container">
+        <h2 class="section-title reveal">آخر الأخبار</h2>
+        <div class="news-grid" id="newsGrid">
+          <div class="skeleton" style="height:170px"></div>
+          <div class="skeleton" style="height:170px"></div>
+          <div class="skeleton" style="height:170px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الأسئلة الشائعة ============ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title reveal">الأسئلة الشائعة</h2>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="للأعلى"></button>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

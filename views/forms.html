@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النماذج</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="forms">
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">النماذج</div>
+          <h1>قدّم على النماذج المتاحة وتابع حالة تقديماتك.</h1>
+        </div>
+      </div>
+      <div class="stack">
+        <section class="card">
+          <div class="card-head"><div class="card-title"><span class="card-icon" data-icon="clipboard"></span> النماذج المتاحة</div></div>
+          <div class="card-body flush" id="formsBox"><div class="skeleton" style="height:100px;margin:10px"></div></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div class="card-title"><span class="card-icon" data-icon="file"></span> تقديماتي</div></div>
+          <div class="card-body flush" id="subsBox"><div class="skeleton" style="height:100px;margin:10px"></div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/panel.js"></script>
+  <script>
+    (async function () {
+      if (!await initApp()) return;
+      fillIcons();
+      async function load() {
+        const { forms, submissions } = await api('/api/forms');
+        $('#formsBox').innerHTML = forms.length ? forms.map(formItem).join('') : emptyState('clipboard', 'لا توجد نماذج متاحة للتقديم حالياً.');
+        $('#subsBox').innerHTML = submissions.length ? submissions.map(submissionItem).join('') : emptyState('file', 'لم تقدّم على أي نموذج بعد.');
+        $$('[data-form]').forEach(el => el.addEventListener('click', () => openFormModal(forms.find(f => f.id === el.dataset.form), load)));
+        $$('[data-sub]').forEach(el => el.addEventListener('click', () => {
+          const s = submissions.find(x => x.id === el.dataset.sub);
+          openSubmissionModal(s, forms.find(f => f.id === s.formId));
+        }));
+      }
+      load().catch(e => toast(e.message, 'error'));
+    })();
+  </script>
+</body>
+</html>
